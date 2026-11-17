@@ -1,0 +1,17 @@
+# The "ml" environment: everything needed to train Random Forest and XGBoost models.
+# Create it once, in Anaconda Prompt, from this folder:   conda env create -f environment.yml
+# Packages come from conda-forge, the free community channel.
+name: ml
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scikit-learn
+  - xgboost
+  - matplotlib
+  - openpyxl        # lets pandas read Excel files
+  - joblib          # saves and loads trained models
+  - notebook        # Jupyter Notebook, optional way of working
