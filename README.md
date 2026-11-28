@@ -1,37 +1,39 @@
 # Anaconda ML Setup
 
-Set up Anaconda on a Windows PC from scratch, then train and test **Random Forest** and **XGBoost** models on any table of data (CSV or Excel).
+A complete, click-by-click guide for training **Random Forest** and **XGBoost** models on your own data with
+Anaconda on a Windows computer. No coding or GitHub experience is needed.
 
-This is the same setup and the same two models used for a flood-susceptibility model of Bayelsa State, Nigeria. Its 6,000 training points come with the repo as example data, so the first run proves everything works before you use your own data.
+**[Download the kit (ZIP)](https://github.com/Benjamin4u10/Anaconda-ML-Setup/archive/refs/heads/main.zip)** · then start at Step 0 below.
 
-## Quick start
+---
 
-If Anaconda is already installed, open **Anaconda Prompt** and run:
+## Two ways to follow this guide
 
-```bat
-cd /d C:\Anaconda-ML-Setup
-conda env create -f environment.yml
-conda activate ml
-python train_model.py
-```
+**By hand.** Go through Steps 0 to 5 in order. Every click and every command is written out.
 
-Results appear in `results\run_<date_time>\`.
+**With an AI assistant (recommended once Anaconda is installed).** Install Anaconda (Step 1) and Google Antigravity (Step 6).
+Then let Antigravity read this kit and walk you through the rest. It reads the file `AGENTS.md` in this kit automatically,
+so it already knows what the kit is for. If you get stuck at any point, take a screenshot and show it to Antigravity.
 
-If Anaconda is not installed yet, follow the steps below in order.
+## The steps
 
-## Step-by-step guide
-
-| Step | What you do | Done once? |
+| Step | What you do | Time |
 |---|---|---|
-| [1. Install Anaconda](docs/1-install-anaconda.md) | Download and install Anaconda; open Anaconda Prompt | Yes |
-| [2. Create the environment](docs/2-create-environment.md) | Download this repo; install the ML packages into an environment called `ml` | Yes |
-| [3. Train the first model](docs/3-first-model.md) | Run the training script on the example data | Yes |
-| [4. Read the results](docs/4-reading-results.md) | What accuracy, AUC, the confusion matrix and factor importance mean | |
-| [5. Use your own data](docs/5-your-own-data.md) | Prepare your table, change three settings, train, predict new rows | |
-| [6. Extras](docs/6-extras.md) | Jupyter Notebook, Spyder, GIS packages, more environments, spatial data | |
-| [Troubleshooting](docs/troubleshooting.md) | Common errors and their fixes | |
+| [0. Download the kit](docs/0-download-the-kit.md) | Get this kit onto your computer as a normal folder | 5 min |
+| [1. Install Anaconda](docs/1-install-anaconda.md) | Install Python and its science tools | 20 min |
+| [2. Create the environment](docs/2-create-environment.md) | Install the machine-learning tools into a box called `ml` | 15 min |
+| [3. Train the first model](docs/3-first-model.md) | Run the example and check that everything works | 5 min |
+| [4. Read the results](docs/4-reading-results.md) | What accuracy, AUC and the charts mean | 10 min |
+| [5. Use your own data](docs/5-your-own-data.md) | Prepare your table and train on it | 15 min |
+| [6. Work faster with Antigravity](docs/6-antigravity.md) | Install Google's AI assistant and let it help | 15 min |
+| [7. Extras](docs/7-extras.md) | Jupyter Notebook, maps, more environments | optional |
+| [Troubleshooting](docs/troubleshooting.md) | Every error message and what to do | as needed |
 
-The first time takes 45–60 minutes, mostly downloading: about 1 GB for the installer and 300–500 MB for the packages. After that, the routine is three commands:
+An internet connection is needed for Steps 0, 1, 2 and 6 (about 1.5 GB in total).
+
+## After the first time
+
+Every time after the first, training a model is three lines in Anaconda Prompt:
 
 ```bat
 conda activate ml
@@ -39,24 +41,26 @@ cd /d C:\Anaconda-ML-Setup
 python train_model.py
 ```
 
-## What is in this repo
+## What is in the kit
 
-| File | Purpose |
+| File | What it is |
 |---|---|
-| `environment.yml` | List of packages for the `ml` environment (Python 3.11, pandas, scikit-learn, XGBoost, matplotlib, Jupyter) |
-| `train_model.py` | Trains and tests Random Forest and XGBoost. Edit only the **SETTINGS** box at the top |
-| `predict_new.py` | Loads a trained model and predicts new rows |
-| `example_data/bayelsa_flood_points.csv` | 6,000 places in Bayelsa State (3,000 flooded in 2022, 3,000 dry) with six terrain and river factors |
+| `train_model.py` | The training program. You only change the **SETTINGS** box at the top |
+| `predict_new.py` | Uses a trained model to predict new rows (for example new sites) |
+| `environment.yml` | The list of tools Anaconda installs in Step 2 |
+| `example_data/bayelsa_flood_points.csv` | Practice data: 6,000 places in Bayelsa State, Nigeria (3,000 flooded in 2022, 3,000 dry) with six factors each |
+| `AGENTS.md` | Instructions that an AI assistant (Antigravity) reads automatically |
+| `docs/` | The step-by-step pages of this guide |
 
-## What `train_model.py` does
+## What the training program does
 
-1. Reads your table: one row per sample, one column per factor, one target column (the answer).
-2. Detects the task: **classification** if the target is a class (flood/dry, low/medium/high), **regression** if it is a measured number.
+1. Reads your table: one row per sample, one column per factor, and one column with the answer (the target).
+2. Works out the task: **classification** if the answer is a class (for example flood or dry), **regression** if it is a measured number.
 3. Holds back 30% of the rows for testing; the models never see them while learning.
 4. Trains Random Forest (500 trees) and XGBoost (400 trees) on the other 70%.
-5. Tests both on the held-back rows. It saves the scores, the charts, the factor importance and the trained models to a new folder; earlier results are never overwritten.
+5. Tests both on the held-back rows and saves the scores, charts and trained models in a new folder. Earlier results are never overwritten.
 
-With the example data, the test scores are Random Forest AUC 0.855 and XGBoost AUC 0.859.
+On the practice data the scores are AUC 0.855 (Random Forest) and 0.859 (XGBoost).
 
 ---
 Prepared by Benjamin Obadimu, Department of Surveying and Geoinformatics, University of Ilorin, November 2026.

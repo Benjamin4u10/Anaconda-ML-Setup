@@ -1,0 +1,8 @@
+# Settings for the website version of this guide (GitHub Pages).
+title: Anaconda ML Setup
+description: Train Random Forest and XGBoost models on your own data, step by step, on Windows.
+theme: jekyll-theme-cayman
+show_downloads: true
+exclude:
+  - results
+  - "*.joblib"

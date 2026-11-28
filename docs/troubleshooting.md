@@ -14,5 +14,16 @@
 | The window closes or the script crashes with no message | The script ran outside the activated environment, for example because you double-clicked the `.py` file. | Run it from Anaconda Prompt after `conda activate ml`. |
 | `MemoryError`, or the computer freezes | The table is too large for the computer's memory. | Train on a random sample of the rows first. |
 | `No module named 'openpyxl'` when reading Excel | The Excel reader is missing. | Run `conda install -c conda-forge openpyxl`, or save the table as CSV. |
+| The kit folder name ends in `-main`, or the files are one folder deeper | That is how GitHub ZIP files unpack. | Use the folder that directly contains `train_model.py`, renamed to `Anaconda-ML-Setup` (Step 0). |
+
+## Antigravity
+
+| What you see | Fix |
+|---|---|
+| Antigravity says it cannot find `conda` | Anaconda is not installed yet, or was installed for "All Users". Do Step 1 first, then ask Antigravity: *"Find my Anaconda installation and use the ml environment."* |
+| A box asks you to approve a command | Read the command. Approve it if it matches what you asked for (installing packages, running `train_model.py`). If you are unsure, click to deny and ask: *"Explain what that command does."* |
+| A pasted screenshot seems to be ignored | Save the screenshot as a file (it is in **Pictures → Screenshots** if you used the Snipping Tool), then attach the file to your message instead of pasting it. |
+| It has stopped because of a usage limit | The free plan has a weekly limit; Google AI Pro has higher limits that refresh every few hours. Continue by hand from the step you are on, or wait for the limit to refresh. |
+| It wants to change many files at once | Ask it to *"do one step at a time and explain each change first"*. |
 
 **Back to the [guide](../README.md)**
