@@ -1,4 +1,4 @@
-# 4. Read the results
+# Reading the results
 
 Each run writes these files into `results\run_<date_time>\`:
 
@@ -28,4 +28,4 @@ Each run writes these files into `results\run_<date_time>\`:
 
 **Factor importance** shows which factors the model leaned on most. It measures reliance, not cause. Factors that are correlated share importance between them.
 
-**Next:** [5. Use your own data](5-your-own-data.md)
+**Back to:** [5. Train with Antigravity](5-train-with-antigravity.md)

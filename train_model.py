@@ -1,9 +1,9 @@
-"""
+r"""
 train_model.py - train and test a Random Forest and an XGBoost model on a table of data (CSV or Excel).
 
 HOW TO USE
   1. Open "Anaconda Prompt", then type:   conda activate ml
-  2. Go to this folder:                     cd /d C:\Anaconda-ML-Setup
+  2. Go to this folder:                     cd /d C:\Projects\Anaconda-ML-Setup
   3. Run:                                   python train_model.py
   The first time, it trains on the example data (Benjamin's 6,000 flood/dry points from Bayelsa).
   To use your own data, change ONLY the settings in the box below, save, and run again.

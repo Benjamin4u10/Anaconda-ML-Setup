@@ -1,8 +1,8 @@
-"""
+r"""
 predict_new.py - use a model saved by train_model.py to predict NEW rows (for example, new sites or a whole grid).
 
 HOW TO USE
-  1. Anaconda Prompt:  conda activate ml   then   cd /d C:\Anaconda-ML-Setup
+  1. Anaconda Prompt:  conda activate ml   then   cd /d C:\Projects\Anaconda-ML-Setup
   2. Change the two settings below, save, then run:   python predict_new.py
   The new file must contain the same factor columns, with the same names, as the data the model was trained on.
 """

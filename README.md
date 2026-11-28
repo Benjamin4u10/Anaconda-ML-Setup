@@ -1,66 +1,47 @@
 # Anaconda ML Setup
 
-A complete, click-by-click guide for training **Random Forest** and **XGBoost** models on your own data with
-Anaconda on a Windows computer. No coding or GitHub experience is needed.
+Train **Random Forest** and **XGBoost** models on your own data with **Anaconda**, with the **Antigravity IDE** agent
+doing the typing. Windows.
 
-**[Download the kit (ZIP)](https://github.com/Benjamin4u10/Anaconda-ML-Setup/archive/refs/heads/main.zip)** · then start at Step 0 below.
+## The plan
 
----
+1. **[Install the Antigravity IDE](docs/1-install-antigravity-ide.md)**: Google's AI coding editor.
+2. **[Install Anaconda](docs/2-install-anaconda.md)**: Python and the machine-learning tools.
+3. **[Open Anaconda Prompt](docs/3-open-anaconda-prompt.md)**: where every command runs; check that Anaconda works.
+4. **[Set up Antigravity and clone this kit](docs/4-set-up-antigravity.md)**: let the agent run on its own, then tell it to clone
+   `https://github.com/Benjamin4u10/Anaconda-ML-Setup` and open the cloned folder.
+5. **[Train your model with Antigravity](docs/5-train-with-antigravity.md)**: ready-to-copy requests, from the first test run
+   to training on your own data.
 
-## Two ways to follow this guide
+The agent reads [`AGENTS.md`](AGENTS.md) automatically once the kit folder is open, so it already knows what this kit is,
+where Anaconda is and how to run everything. Stuck at any point? Take a screenshot and paste it into the agent panel.
 
-**By hand.** Go through Steps 0 to 5 in order. Every click and every command is written out.
+**Prefer to type the commands yourself?** [By hand 1: create the environment](docs/by-hand-1-create-environment.md) ·
+[By hand 2: first model](docs/by-hand-2-first-model.md) · [By hand 3: your own data](docs/by-hand-3-your-own-data.md)
 
-**With an AI assistant (recommended once Anaconda is installed).** Install Anaconda (Step 1) and Google Antigravity (Step 6).
-Then let Antigravity read this kit and walk you through the rest. It reads the file `AGENTS.md` in this kit automatically,
-so it already knows what the kit is for. If you get stuck at any point, take a screenshot and show it to Antigravity.
-
-## The steps
-
-| Step | What you do | Time |
-|---|---|---|
-| [0. Download the kit](docs/0-download-the-kit.md) | Get this kit onto your computer as a normal folder | 5 min |
-| [1. Install Anaconda](docs/1-install-anaconda.md) | Install Python and its science tools | 20 min |
-| [2. Create the environment](docs/2-create-environment.md) | Install the machine-learning tools into a box called `ml` | 15 min |
-| [3. Train the first model](docs/3-first-model.md) | Run the example and check that everything works | 5 min |
-| [4. Read the results](docs/4-reading-results.md) | What accuracy, AUC and the charts mean | 10 min |
-| [5. Use your own data](docs/5-your-own-data.md) | Prepare your table and train on it | 15 min |
-| [6. Work faster with Antigravity](docs/6-antigravity.md) | Install Google's AI assistant and let it help | 15 min |
-| [7. Extras](docs/7-extras.md) | Jupyter Notebook, maps, more environments | optional |
-| [Troubleshooting](docs/troubleshooting.md) | Every error message and what to do | as needed |
-
-An internet connection is needed for Steps 0, 1, 2 and 6 (about 1.5 GB in total).
-
-## After the first time
-
-Every time after the first, training a model is three lines in Anaconda Prompt:
-
-```bat
-conda activate ml
-cd /d C:\Anaconda-ML-Setup
-python train_model.py
-```
+**Reference:** [Reading the results](docs/reading-results.md) · [Extras](docs/extras.md) ·
+[Troubleshooting](docs/troubleshooting.md)
 
 ## What is in the kit
 
 | File | What it is |
 |---|---|
-| `train_model.py` | The training program. You only change the **SETTINGS** box at the top |
-| `predict_new.py` | Uses a trained model to predict new rows (for example new sites) |
-| `environment.yml` | The list of tools Anaconda installs in Step 2 |
-| `example_data/bayelsa_flood_points.csv` | Practice data: 6,000 places in Bayelsa State, Nigeria (3,000 flooded in 2022, 3,000 dry) with six factors each |
-| `AGENTS.md` | Instructions that an AI assistant (Antigravity) reads automatically |
-| `docs/` | The step-by-step pages of this guide |
+| `train_model.py` | Trains and tests Random Forest and XGBoost. Only the **SETTINGS** box at the top changes |
+| `predict_new.py` | Uses a trained model to predict new rows |
+| `environment.yml` | The tools Anaconda installs into the `ml` environment |
+| `example_data/bayelsa_flood_points.csv` | Practice data: 6,000 places in Bayelsa State, Nigeria (3,000 flooded in 2022, 3,000 dry), six factors each |
+| `AGENTS.md` | Instructions the Antigravity agent reads automatically |
+| `docs/` | The pages of this guide |
 
-## What the training program does
+## What the training does
 
-1. Reads your table: one row per sample, one column per factor, and one column with the answer (the target).
-2. Works out the task: **classification** if the answer is a class (for example flood or dry), **regression** if it is a measured number.
+1. Reads a CSV or Excel table: one row per sample, one column per factor, one column with the answer.
+2. Treats it as **classification** (the answer is a class, e.g. flood or dry) or **regression** (a measured number).
 3. Holds back 30% of the rows for testing; the models never see them while learning.
 4. Trains Random Forest (500 trees) and XGBoost (400 trees) on the other 70%.
-5. Tests both on the held-back rows and saves the scores, charts and trained models in a new folder. Earlier results are never overwritten.
+5. Saves the scores, charts and trained models in a new folder `results\run_<date_time>\`. Nothing is overwritten.
 
-On the practice data the scores are AUC 0.855 (Random Forest) and 0.859 (XGBoost).
+On the practice data: AUC 0.855 (Random Forest) and 0.859 (XGBoost). Getting these numbers means the setup works.
 
 ---
 Prepared by Benjamin Obadimu, Department of Surveying and Geoinformatics, University of Ilorin, November 2026.

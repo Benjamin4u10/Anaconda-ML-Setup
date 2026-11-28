@@ -21,7 +21,13 @@ Read `README.md` and the pages in `docs/` before acting. Follow these rules.
 - **Anaconda** installed for "Just Me", usually at `C:\Users\<name>\anaconda3` (or `C:\anaconda3`). The user installs it
   by hand (`docs/1-install-anaconda.md`). If `conda` is not found in the terminal, look for that folder and use
   `<anaconda folder>\Scripts\conda.exe`, or tell the user to finish Step 1.
-- The kit folder, normally `C:\Anaconda-ML-Setup`.
+- The kit folder, normally `C:\Projects\Anaconda-ML-Setup` (cloned from https://github.com/Benjamin4u10/Anaconda-ML-Setup).
+- The user works in **Antigravity IDE** with terminal commands set to run without asking. Because of that, be careful:
+  state what you are about to do before each command, and never run commands that delete or move files outside
+  `results\` unless the user asked for exactly that.
+- The terminal inside the IDE is usually PowerShell, where `conda` may not be on PATH. Do not edit PowerShell profiles;
+  call conda by its full path instead, for example
+  `& "$env:USERPROFILE\anaconda3\Scripts\conda.exe" run -n ml --no-capture-output python train_model.py`.
 - A conda environment named **`ml`**, created from `environment.yml` (conda-forge: Python 3.11, numpy, pandas,
   scikit-learn, xgboost, matplotlib, openpyxl, joblib, notebook). Check with `conda env list`; create with
   `conda env create -f environment.yml` (needs internet).

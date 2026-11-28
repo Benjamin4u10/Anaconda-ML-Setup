@@ -1,4 +1,4 @@
-# 7. Extras
+# Extras
 
 ## Jupyter Notebook
 

@@ -1,4 +1,4 @@
-# 5. Use your own data
+# By hand 3. Use your own data
 
 ## 1. Prepare the table
 
@@ -28,7 +28,7 @@ Column names must match the table exactly, including capital letters.
 
 ## 3. Train
 
-Run the script from Anaconda Prompt, with `(ml)` active and the prompt in `C:\Anaconda-ML-Setup`:
+Run the script from Anaconda Prompt, with `(ml)` active and the prompt in `C:\Projects\Anaconda-ML-Setup`:
 
 ```bat
 python train_model.py
@@ -53,7 +53,7 @@ python predict_new.py
 
 It writes `new_sites_predictions.csv`, a copy of your table with new columns added. For classification, they hold the predicted class and the probability of each class; for regression, the predicted value.
 
-> **Easier with Antigravity:** once Antigravity is set up (Step 6), you can simply tell it the name of your file and
-> which column is the answer. It will fill in the SETTINGS box and run the training for you, asking before it does anything.
+> **Easier with Antigravity:** with the kit open in Antigravity IDE (Step 5), you can simply tell it the name of your file and
+> which column is the answer. It will fill in the SETTINGS box and run the training for you.
 
-**Next:** [6. Work faster with Antigravity](6-antigravity.md)
+**Back to:** [5. Train with Antigravity](5-train-with-antigravity.md)

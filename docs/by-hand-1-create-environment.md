@@ -1,4 +1,4 @@
-# 2. Create the environment
+# By hand 1. Create the environment
 
 An **environment** is a separate, named box of tools. This kit's box is called `ml`. Keeping each project in its own box
 means one project can never break another. You create it once.
@@ -8,10 +8,10 @@ means one project can never break another. You create it once.
 2. **Go into the kit folder.** Type this and press **Enter** (`cd` means *change directory*; `/d` lets it change drive):
 
    ```bat
-   cd /d C:\Anaconda-ML-Setup
+   cd /d C:\Projects\Anaconda-ML-Setup
    ```
 
-   The line now ends with `C:\Anaconda-ML-Setup>`.
+   The line now ends with `C:\Projects\Anaconda-ML-Setup>`.
 
 3. **Create the environment.** Type this and press **Enter**:
 
@@ -44,4 +44,4 @@ means one project can never break another. You create it once.
 > **If the download fails or hangs** on an office network, switch to a phone hotspot. Then remove the half-made box with
 > `conda env remove -n ml` and repeat step 3.
 
-**Next:** [3. Train the first model](3-first-model.md)
+**Next:** [By hand 2. Train the first model](by-hand-2-first-model.md)

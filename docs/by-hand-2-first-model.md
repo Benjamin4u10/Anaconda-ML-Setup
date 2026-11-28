@@ -1,8 +1,8 @@
-# 3. Train the first model
+# By hand 2. Train the first model
 
 This run uses the example data: 6,000 places in Bayelsa State, half of them flooded in 2022 and half dry, each with six factors. It proves that the whole setup works.
 
-With `(ml)` active and Anaconda Prompt in `C:\Anaconda-ML-Setup`, run:
+With `(ml)` active and Anaconda Prompt in `C:\Projects\Anaconda-ML-Setup`, run:
 
 ```bat
 python train_model.py
@@ -24,7 +24,7 @@ Training XGBoost...
   accuracy 0.791   AUC 0.859
 
 Done. All results are in:
-  C:\Anaconda-ML-Setup\results\run_20261117_101500
+  C:\Projects\Anaconda-ML-Setup\results\run_20261117_101500
 ```
 
 Open that `results\run_...` folder in File Explorer. Every run makes a new folder, so earlier results are never overwritten.
@@ -39,4 +39,4 @@ Open that `results\run_...` folder in File Explorer. Every run makes a new folde
    - **XGBoost:** 400 small trees built one after another, each correcting the mistakes of the trees before it.
 5. **It tested both models** on the held-back rows, which they had never seen, and saved the scores, the charts and the trained models.
 
-**Next:** [4. Read the results](4-reading-results.md)
+**Next:** [By hand 3. Use your own data](by-hand-3-your-own-data.md) · [Reading the results](reading-results.md)
